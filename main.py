@@ -12,8 +12,12 @@ def main() -> None:
     assert 1 <= len(LINE) <= 120
     assert "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    # Write via a temp file in the same directory, then rename, so the
+    # gate never reads a half-written entry.txt.
+    tmp = "/output/.entry.txt.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
+    os.replace(tmp, "/output/entry.txt")
 
 
 if __name__ == "__main__":
